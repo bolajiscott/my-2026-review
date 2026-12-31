@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 — A Year of Quiet Progress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-hover: #17171b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(226, 194, 117, 0.35);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --accent: #e2c275;
+      --accent-soft: rgba(226, 194, 117, 0.1);
+      --glow: radial-gradient(circle at 50% 0%, rgba(226, 194, 117, 0.08), transparent 60%);
+    }
+
+    [data-theme="light"] {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-hover: #f4f2ed;
+      --border: rgba(24, 24, 27, 0.09);
+      --border-strong: rgba(161, 118, 42, 0.35);
+      --text: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --accent: #9a6e24;
+      --accent-soft: rgba(154, 110, 36, 0.08);
+      --glow: radial-gradient(circle at 50% 0%, rgba(154, 110, 36, 0.06), transparent 60%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: var(--glow);
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 6rem;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(3rem, 7vw, 5.25rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.65rem;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lead {
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
+      color: var(--text);
+      font-weight: 300;
+      max-width: 680px;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 5.5rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 5.5rem;
+    }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-7  { grid-column: span 7; }
+    .col-6  { grid-column: span 6; }
+    .col-5  { grid-column: span 5; }
+    .col-4  { grid-column: span 4; }
+
+    .card-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+      display: inline-block;
+    }
+
+    .highlight-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .tag-chip {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Pull Quote */
+    .quote-band {
+      padding: 3.5rem 2rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      margin: 5rem 0;
+    }
+
+    .quote-band blockquote {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(1.75rem, 3.8vw, 2.65rem);
+      font-style: italic;
+      line-height: 1.25;
+      max-width: 740px;
+      margin: 0 auto;
+      color: var(--text);
+    }
+
+    /* Lessons Grid */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .lesson-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    /* Contrast Split (2026 vs 2027) */
+    .split-card-leave {
+      opacity: 0.88;
+    }
+
+    .split-card-enter {
+      border-color: var(--border-strong);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 45%);
+    }
+
+    .clean-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 0.85rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--subtle);
+    }
+
+    .split-card-enter .clean-list li::before {
+      content: "✦";
+      font-size: 0.75rem;
+      top: 0.15rem;
+      color: var(--accent);
+    }
+
+    .split-card-enter .clean-list li strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Closing Letter */
+    .closing-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: clamp(2rem, 5vw, 3.5rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing-card h2 {
+      margin-bottom: 1.25rem;
+    }
+
+    .closing-card p {
+      font-size: 1.03rem;
+      color: var(--text);
+      opacity: 0.88;
+      max-width: 680px;
+    }
+
+    .signature {
+      margin-top: 2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Subtle Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .col-7, .col-6, .col-5, .col-4 {
+        grid-column: span 12;
+      }
+      .topbar {
+        margin-bottom: 3rem;
+      }
+    }
+
+    /* Clean Print / PDF Export */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #18181b !important;
+      }
+      .theme-btn { display: none; }
+      .card, .lesson-card, .closing-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Meta Bar -->
+    <header class="topbar">
+      <span>Year in Review // 2026</span>
+      <div class="topbar-right">
+        <span>Nigeria → Beyond</span>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle Theme">Light Mode</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero reveal">
+      <span class="eyebrow">00 // The Overview</span>
+      <h1>A Year of <em>Quiet Progress</em>,<br />Building &amp; Trusting the Process.</h1>
+      <p class="lead">
+        2026 wasn’t a year where everything went according to plan. It was better than a curated highlight reel—it was a year of lessons, real work, unexpected detours, and proving to myself that growth doesn’t have to be loud to be real.
+      </p>
+      <p style="max-width: 660px;">
+        Sometimes progress happens behind the scenes, when nobody is watching—debugging at odd hours, positioning for what’s next, and learning to stay steady while figuring things out.
+      </p>
+      <div class="pill-row">
+        <span class="pill">Building</span>
+        <span class="pill">Problem Solving</span>
+        <span class="pill">Positioning</span>
+        <span class="pill">Peace &amp; Barakah</span>
+      </div>
+    </section>
+
+    <!-- Section 1: Craft & Building -->
+    <section class="reveal">
+      <span class="eyebrow">01 // Building &amp; Taking Chances</span>
+      <h2>Putting Ideas Into Action</h2>
+
+      <div class="bento">
+        <div class="card col-7">
+          <span class="card-tag">Enterprise &amp; Engineering</span>
+          <h3>Solving Real Operational Problems</h3>
+          <p>
+            Professionally, 2026 was about thinking beyond the ordinary and building technology that actually moves the needle—from enterprise resource planning and inventory management to streamlining real business processes.
+          </p>
+          <p>
+            Shipping <strong>Adeora ERP</strong> and the <strong>ZPL project</strong> meant far more than writing code. It meant troubleshooting, deployment, and sitting patiently with stubborn errors until they yielded. Not every goal was checked off, but I never stopped building.
+          </p>
+          <div class="highlight-list">
+            <span class="tag-chip">Adeora ERP</span>
+            <span class="tag-chip">ZPL Project</span>
+            <span class="tag-chip">Inventory Systems</span>
+          </div>
+        </div>
+
+        <div class="card col-5">
+          <span class="card-tag">EdTech &amp; Impact</span>
+          <h3>Knowledge That Opens Doors</h3>
+          <p>
+            Through <strong>Bridge Academy</strong> and <strong>PrimeTutor</strong>, I kept exploring the intersection of education and technology.
+          </p>
+          <p>
+            It reinforced a core conviction: knowledge multiplies in value the moment you use it to create opportunities for someone else.
+          </p>
+          <div class="highlight-list">
+            <span class="tag-chip">Bridge Academy</span>
+            <span class="tag-chip">PrimeTutor</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Expanding Horizons & Personal Anchors -->
+    <section class="reveal">
+      <span class="eyebrow">02 // Perspective &amp; Anchors</span>
+      <h2>Stepping Out, Staying Grounded</h2>
+
+      <div class="bento">
+        <div class="card col-6">
+          <span class="card-tag">Global Outlook</span>
+          <h3>Looking Beyond Familiar Borders</h3>
+          <p>
+            2026 challenged me to imagine my work beyond Nigeria—researching international career paths, preparing applications, and asking harder questions about what the future could look like.
+          </p>
+          <p>
+            The biggest realization: <em>wanting</em> something and <em>positioning yourself</em> for it are two different disciplines. One requires ambition; the other demands preparation, patience, and the courage to start again.
+          </p>
+        </div>
+
+        <div class="card col-6">
+          <span class="card-tag">Life Outside the Screen</span>
+          <h3>The Moments That Made It Whole</h3>
+          <p>
+            Between code, plans, and ambitions, there was life. Family gatherings, shared laughter, celebrations, and friendships reminded me that achievement means very little without people to share it with.
+          </p>
+          <p>
+            I’m learning to notice the quiet luxuries: a thoughtful gesture, a meal prepared with love, an unhurried conversation. That is where real joy lives.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pull Quote -->
+    <div class="quote-band reveal">
+      <blockquote>
+        “I learned that I don’t need to have everything figured out to keep moving forward.”
+      </blockquote>
+    </div>
+
+    <!-- Section 3: Five Field Notes -->
+    <section class="reveal">
+      <span class="eyebrow">03 // Field Notes</span>
+      <h2>What 2026 Taught Me</h2>
+
+      <div class="lessons-grid">
+        <div class="lesson-card">
+          <span class="lesson-num">01</span>
+          <h3>Consistency Matters</h3>
+          <p>You don’t have to make extraordinary leaps every day. You just have to keep moving.</p>
+        </div>
+        <div class="lesson-card">
+          <span class="lesson-num">02</span>
+          <h3>Patience Is Necessary</h3>
+          <p>Some plans take longer. Delays and closed doors are not the same as failure.</p>
+        </div>
+        <div class="lesson-card">
+          <span class="lesson-num">03</span>
+          <h3>Learning Never Stops</h3>
+          <p>No matter how much experience you carry, there is always a deeper layer to master.</p>
+        </div>
+        <div class="lesson-card">
+          <span class="lesson-num">04</span>
+          <h3>Protect Your Peace</h3>
+          <p>Not every situation, noise, or friction deserves your energy or attention.</p>
+        </div>
+        <div class="lesson-card">
+          <span class="lesson-num">05</span>
+          <h3>Appreciate the Journey</h3>
+          <p>Don’t stare so hard at the destination that you miss the grace of where you are.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Leaving Behind vs Stepping Into 2027 -->
+    <section class="reveal">
+      <span class="eyebrow">04 // Reset &amp; Direction</span>
+      <h2>Crossing Into 2027 With Intention</h2>
+
+      <div class="bento">
+        <div class="card col-6 split-card-leave">
+          <span class="card-tag">Leaving in 2026</span>
+          <h3>What Doesn’t Come With Me</h3>
+          <ul class="clean-list">
+            <li>Unnecessary pressure and rigid timelines</li>
+            <li>Comparing my chapter to anyone else’s timeline</li>
+            <li>The fear of starting something new from scratch</li>
+            <li>Spending mental energy on things outside my control</li>
+          </ul>
+        </div>
+
+        <div class="card col-6 split-card-enter">
+          <span class="card-tag">2027 Intentions</span>
+          <h3>How I’m Moving Forward</h3>
+          <ul class="clean-list">
+            <li><strong>Build &amp; Scale:</strong> Grow Adeora, ZPL, Bridge Academy, and PrimeTutor with sharper execution.</li>
+            <li><strong>Discipline:</strong> Be more intentional with time, strategic decisions, and daily follow-through.</li>
+            <li><strong>Explore:</strong> Travel more, step into new environments, and embrace stretching opportunities.</li>
+            <li><strong>Center:</strong> Prioritize family, genuine joy, good health, peace of mind, <em>barakah</em>, and wisdom.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Closing Note -->
+    <section class="reveal">
+      <div class="closing-card">
+        <span class="eyebrow">05 // One Last Thing</span>
+        <h2>To the version of me that started 2026:</h2>
+        <p>
+          Thank you for not giving up. Thank you for trying when the path was uncertain—for starting projects, asking questions, learning new skills, making plans, and finding the courage to keep showing up.
+        </p>
+        <p>
+          Not everything worked out. Not every plan materialized. <strong>But there was growth—and that counts for everything.</strong>
+        </p>
+        <div class="signature">Ready for 2027 — With Gratitude &amp; Intention</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>2026 Retrospective</span>
+      <span>Built to reflect · Built to grow</span>
+    </footer>
+  </div>
+
+  <script>
+    // Theme toggle (Dark Obsidian <-> Warm Editorial Light for reading/printing)
+    const btn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    btn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      btn.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+    });
+
+    // Subtle scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
